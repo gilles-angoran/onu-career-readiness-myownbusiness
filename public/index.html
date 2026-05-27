@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ONU Career Readiness Engine™</title>
+  <meta name="description" content="Simulateur intelligent d’éligibilité, de positionnement et de préparation aux carrières ONU." />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="noise"></div>
+  <main id="app" class="app-shell">
+    <section class="screen active" id="screen-welcome">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="badge">TEST GRATUIT</div>
+          <h1>Découvrez si vous êtes réellement prêt pour une carrière à l’ONU</h1>
+          <p class="lead">En quelques minutes, découvrez votre niveau réel de compétitivité ONU, vos faiblesses stratégiques, vos risques d’échec et vos actions prioritaires.</p>
+          <div class="benefits">
+            <span>✔ Score instantané</span><span>✔ Rapport personnalisé</span><span>✔ Recommandations ciblées</span>
+          </div>
+          <button class="btn primary" data-start>COMMENCER MON DIAGNOSTIC ONU</button>
+          <p class="micro">100% gratuit • Résultats instantanés • Rapport personnalisé inclus</p>
+        </div>
+        <div class="hero-card">
+          <div class="globe">◎</div>
+          <div class="score-ring"><span>ONU</span><strong>78</strong><small>/100</small></div>
+          <div class="mini-bars">
+            <div><span>Compétitivité</span><b style="width:82%"></b></div>
+            <div><span>Stratégie</span><b style="width:58%"></b></div>
+            <div><span>Entretien</span><b style="width:49%"></b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-questions">
+      <div class="topbar">
+        <div>
+          <div class="eyebrow" id="step-label">Étape 1 sur 6</div>
+          <h2 id="step-title">Commençons par votre profil académique</h2>
+        </div>
+        <div class="progress-wrap"><span id="progress-text">10%</span><div class="progress"><i id="progress-bar"></i></div></div>
+      </div>
+      <div id="dynamic-message" class="message-card"></div>
+      <form id="question-form" class="question-grid"></form>
+      <div class="nav-actions">
+        <button class="btn ghost" id="prev-btn" type="button">Retour</button>
+        <button class="btn primary" id="next-btn" type="button">SUIVANT</button>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-analysis">
+      <div class="analysis-card">
+        <div class="ai-icon">✦</div>
+        <h2>Analyse intelligente de votre profil en cours…</h2>
+        <div class="progress animated"><i></i></div>
+        <ul class="analysis-list" id="analysis-list">
+          <li>✔ Analyse de votre compétitivité ONU…</li>
+          <li>✔ Vérification de votre positionnement carrière…</li>
+          <li>✔ Détection des incohérences…</li>
+          <li>✔ Analyse des risques…</li>
+          <li>✔ Génération de vos recommandations…</li>
+          <li>✔ Création de votre feuille de route ONU…</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-results">
+      <div class="results-header">
+        <div>
+          <div class="eyebrow">Votre Diagnostic ONU Personnalisé</div>
+          <h2 id="result-level">Profil compétitif</h2>
+          <p id="result-message" class="lead small"></p>
+        </div>
+        <div class="big-score"><strong id="score-global">0</strong><span>/100</span></div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="panel wide">
+          <h3>Scores par pilier</h3>
+          <div id="pillar-bars" class="pillar-bars"></div>
+        </div>
+        <div class="panel">
+          <h3>Profil détecté</h3>
+          <p id="profile-detected" class="profile-text"></p>
+        </div>
+        <div class="panel">
+          <h3>Risques détectés</h3>
+          <ul id="risks-list" class="clean-list"></ul>
+        </div>
+        <div class="panel">
+          <h3>Forces détectées</h3>
+          <ul id="forces-list" class="clean-list"></ul>
+        </div>
+        <div class="panel wide">
+          <h3>Positionnement ONU</h3>
+          <div class="two-cols"><div><h4>Positionnement actuel</h4><ul id="current-list" class="chips"></ul></div><div><h4>Potentiel futur</h4><ul id="future-list" class="chips"></ul></div></div>
+        </div>
+        <div class="panel wide subtle">
+          <h3>Nuances & flexibilités du système ONU</h3>
+          <p id="nuance-text"></p>
+        </div>
+      </div>
+      <div class="nav-actions end">
+        <button class="btn primary" data-goto="monetization">VOIR LES SOLUTIONS ADAPTÉES</button>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-monetization">
+      <div class="center-intro">
+        <div class="eyebrow">Solutions recommandées</div>
+        <h2>Voici les solutions les plus adaptées à votre profil</h2>
+        <p>Les recommandations ci-dessous sont dynamiques et basées sur les faiblesses détectées pendant votre diagnostic.</p>
+      </div>
+      <div id="packs-grid" class="packs-grid"></div>
+      <div class="nav-actions end">
+        <button class="btn ghost" data-goto="results">Retour aux résultats</button>
+        <button class="btn primary" data-goto="lead">RECEVOIR MON RAPPORT COMPLET</button>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-lead">
+      <div class="lead-card">
+        <div class="eyebrow">Rapport personnalisé</div>
+        <h2>Recevez votre rapport ONU complet</h2>
+        <p>Votre rapport inclura votre score détaillé, vos risques, votre projection carrière, vos recommandations stratégiques et les solutions adaptées.</p>
+        <form id="lead-form" class="lead-form">
+          <label>Nom complet<input required name="name" placeholder="Votre nom" /></label>
+          <label>Email<input required type="email" name="email" placeholder="votre@email.com" /></label>
+          <label>WhatsApp<input required name="whatsapp" placeholder="+225 XX XX XX XX XX" /></label>
+          <div id="turnstile-zone"></div>
+          <button class="btn primary full" type="submit">RECEVOIR MON RAPPORT COMPLET</button>
+        </form>
+        <p id="lead-status" class="status"></p>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-report">
+      <div class="report" id="printable-report">
+        <div class="watermark">CONFIDENTIEL — USAGE PERSONNEL UNIQUEMENT</div>
+        <div class="report-head">
+          <div><h2>Rapport ONU personnalisé</h2><p id="report-person"></p></div>
+          <div class="report-id" id="report-id"></div>
+        </div>
+        <div id="report-content"></div>
+      </div>
+      <div class="nav-actions end no-print">
+        <a class="btn whatsapp" id="whatsapp-btn" target="_blank" rel="noopener">Contacter un conseiller sur WhatsApp</a>
+        <button class="btn primary" onclick="window.print()">ENREGISTRER / IMPRIMER EN PDF</button>
+      </div>
+    </section>
+  </main>
+  <footer class="footer no-print"><a href="/admin.html">Administration</a></footer>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

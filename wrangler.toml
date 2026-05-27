@@ -1,0 +1,35 @@
+name = "onu-career-readiness-engine"
+main = "src/worker.js"
+compatibility_date = "2026-04-01"
+workers_dev = true
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+# IMPORTANT : après la création D1, remplace database_id par l'ID réel donné par Cloudflare.
+[[d1_databases]]
+binding = "DB"
+database_name = "onu-career-db"
+database_id = "9603ab1d-b452-40e4-a7e8-7434325a6f51"
+
+[vars]
+APP_NAME = "ONU Career Readiness Engine™"
+CLIENT_NAME = "Expert en Carrières Internationales"
+CLIENT_WHATSAPP = "2250707873831"
+CLIENT_EMAIL = "myownbusiness1984@gmail.com"
+FROM_EMAIL = "advancedkgroup@gmail.com"
+FROM_NAME = "ONU Career Readiness Engine"
+ADMIN_USER = "admin"
+MAX_TESTS_PER_DAY = "3"
+PACK_FONDATIONS_URL = "https://wa.me/22507873831?text=Bonjour%2C%20j%27ai%20fait%20le%20diagnostic%20ONU%20et%20je%20souhaite%20des%20informations%20sur%20le%20PACK%20FONDATIONS%20ONU."
+PACK_APPLICATION_URL = "https://wa.me/22507873831?text=Bonjour%2C%20j%27ai%20fait%20le%20diagnostic%20ONU%20et%20je%20souhaite%20des%20informations%20sur%20le%20PACK%20APPLICATION%20MASTERY."
+PACK_STRATEGIE_URL = "https://wa.me/22507873831?text=Bonjour%2C%20j%27ai%20fait%20le%20diagnostic%20ONU%20et%20je%20souhaite%20des%20informations%20sur%20le%20PACK%20POSITIONNEMENT%20STRATEGIQUE."
+PACK_INTERVIEW_URL = "https://wa.me/22507873831?text=Bonjour%2C%20j%27ai%20fait%20le%20diagnostic%20ONU%20et%20je%20souhaite%20des%20informations%20sur%20le%20PACK%20INTERVIEW%20SUCCESS."
+TURNSTILE_SITE_KEY = ""
+
+# Secrets à définir avec wrangler secret put, pas ici :
+# ADMIN_PASSWORD
+# ADMIN_SECRET
+# BREVO_API_KEY
+# TURNSTILE_SECRET_KEY

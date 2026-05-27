@@ -1,0 +1,7 @@
+# Copie ce fichier vers .dev.vars pour tester en local.
+# Ne partage jamais ce fichier avec un client final si des secrets réels sont dedans.
+
+ADMIN_PASSWORD="change-moi-vite"
+ADMIN_SECRET="change-moi-par-une-longue-phrase-secrete"
+BREVO_API_KEY=""
+TURNSTILE_SECRET_KEY=""
