@@ -15,7 +15,7 @@ const steps = [
   {
     title: "Commençons par votre profil académique",
     progress: 10,
-    message: "⚠️ Les postes internationaux ONU exigent généralement un bon niveau d’anglais professionnel.",
+    message: "Les postes à l'ONU exigent généralement des qualifications universitaires, professionnelles et techniques, ainsi que des compétences linguistiques.",
     questions: [
       { id: "q1", text: "Quel est votre niveau académique le plus élevé ?", options: ["Licence", "Master", "Doctorat", "Autre"] },
       { id: "q2", text: "Quel est votre niveau réel en anglais professionnel ?", options: ["Débutant", "Intermédiaire", "Professionnel", "Courant"] },
@@ -39,13 +39,13 @@ const steps = [
   {
     title: "Analyse de votre expérience professionnelle",
     progress: 40,
-    message: "Le système ONU valorise fortement : expérience pertinente, exposition internationale, mobilité et environnement multiculturel.",
+    message: "Le système ONU valorise fortement : expérience pertinente, exposition internationale, mobilité et capacité d'adaptation.",
     info: `<strong>IMPORTANT — NUANCES & FLEXIBILITÉS DU SYSTÈME ONU</strong><br>Les orientations fournies par ce simulateur reposent sur les standards généralement observés. Cependant, certains éléments peuvent varier selon l’agence ONU, le type de poste, le lieu d’affectation, le niveau de concurrence et les besoins spécifiques du recrutement. Une expérience professionnelle particulièrement forte peut parfois compenser certaines limites académiques, sans que cela constitue une règle automatique.`,
     questions: [
       { id: "q11", text: "Combien d’années d’expérience professionnelle pertinente possédez-vous ?", options: ["0–1 an", "2–4 ans", "5–7 ans", "8 ans et plus"] },
-      { id: "q12", text: "Disposez-vous de preuves solides de votre expérience ?", options: ["Oui", "Non", "Partiellement"] },
-      { id: "q13", text: "Avez-vous déjà travaillé avec des ONG internationales, organisations internationales, programmes internationaux ou institutions multilatérales ?", options: ["Oui", "Non", "Partiellement"] },
-      { id: "q14", text: "Avez-vous une expérience internationale ou multiculturelle ?", options: ["Oui", "Non", "Partiellement"] },
+      { id: "q12", text: "Disposez-vous de preuves solides de votre expérience (attestations de travail, contrats, certificats de service, lettres de recommandation, etc.) ?", options: ["Oui", "Non", "Partiellement"] },
+      { id: "q13", text: "Avez-vous déjà travaillé avec des organisations internationales (ONG, missions diplomatiques, institutions financières ou toute autre organisation internationale) ?", options: ["Oui", "Non", "Partiellement"] },
+      { id: "q14", text: "Avez-vous une expérience internationale ?", options: ["Oui", "Non", "Partiellement"] },
       { id: "q15", text: "Êtes-vous prêt à être mobile à l’international ?", options: ["Oui", "Non", "Peut-être"] }
     ]
   },
@@ -63,12 +63,12 @@ const steps = [
     progress: 75,
     message: "Postuler partout est souvent une erreur stratégique majeure.",
     questions: [
-      { id: "q18", text: "Ciblez-vous stratégiquement les postes adaptés à votre profil ?", options: ["Oui", "Non", "Partiellement"] },
+      { id: "q18", text: "Savez-vous utiliser une matrice de ciblage de poste ?", options: ["Oui", "Non", "Partiellement"] },
       { id: "q19", text: "Comprenez-vous les exigences des postes que vous ciblez ?", options: ["Oui", "Non", "Partiellement"] },
       { id: "q20", text: "Maîtrisez-vous les techniques de personnalisation des candidatures ONU ?", options: ["Oui", "Non", "Je veux apprendre"] },
-      { id: "q21", text: "Savez-vous lire les critères éliminatoires dans les offres ONU ?", options: ["Oui", "Non", "Partiellement"] },
+      { id: "q21", text: "Savez-vous lire et répondre aux questions éliminatoires pour éviter les pièges subtils ?", options: ["Oui", "Non", "Partiellement"] },
       { id: "q22", text: "Maîtrisez-vous les compétences et valeurs clés ONU ?", options: ["Oui", "Non", "Partiellement"] },
-      { id: "q23", text: "Avez-vous suivi des formations ou certifications additionnelles pertinentes ?", options: ["Oui", "Non", "Partiellement"] },
+      { id: "q23", text: "Avez-vous suivi des formations ou certifications additionnelles pertinentes au regard des profils ONU que vous visez actuellement ?", options: ["Oui", "Non", "Partiellement"] },
       { id: "q24", text: "Comprenez-vous les Evaluation Criteria ONU ?", options: ["Oui", "Non", "Je veux apprendre"] },
       { id: "q25", text: "Êtes-vous outillé pour répondre efficacement aux screening questions ?", options: ["Oui", "Non", "Partiellement"] }
     ]
@@ -251,7 +251,7 @@ function renderReport() {
   $("#report-id").textContent = `REPORT-ID : ${lead.leadId}`;
   $("#report-content").innerHTML = `
     <div class="report-section"><h3>Score global</h3><p><strong>${r.score_global}/100</strong> — ${r.niveau}</p></div>
-    <div class="report-section"><h3>Profil détecté</h3><p>${r.profile}</p><p>${r.message}</p></div>
+    <div class="report-section"><h3>Type de profil détecté</h3><p>${r.profile}</p><p>${r.message}</p></div>
     <div class="report-section"><h3>Scores détaillés</h3>${Object.entries(r.pillars).map(([k,v]) => `<p><strong>${labelPillar(k)} :</strong> ${v}%</p>`).join("")}</div>
     <div class="report-section"><h3>Risques détectés</h3>${r.risks.map(x => `<p>• ${x.title} — ${x.message}</p>`).join("") || "<p>Aucun risque critique détecté.</p>"}</div>
     <div class="report-section"><h3>Forces détectées</h3>${r.forces.map(x => `<p>✔ ${x}</p>`).join("")}</div>

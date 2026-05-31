@@ -30,18 +30,18 @@ const QUESTIONS = {
   q9: "Connaissez-vous le Régime Commun des Nations Unies ?",
   q10: "Connaissez-vous les postes généralement non éligibles au Régime Commun ?",
   q11: "Combien d’années d’expérience professionnelle pertinente possédez-vous ?",
-  q12: "Disposez-vous de preuves solides de votre expérience ?",
-  q13: "Avez-vous déjà travaillé avec des ONG internationales, organisations internationales, programmes internationaux ou institutions multilatérales ?",
-  q14: "Avez-vous une expérience internationale ou multiculturelle ?",
+  q12: "Disposez-vous de preuves solides de votre expérience (attestations de travail, contrats, certificats de service, lettres de recommandation, etc.) ?",
+  q13: "Avez-vous déjà travaillé avec des organisations internationales (ONG, missions diplomatiques, institutions financières ou toute autre organisation internationale) ?",
+  q14: "Avez-vous une expérience internationale ?",
   q15: "Êtes-vous prêt à être mobile à l’international ?",
   q16: "Disposez-vous d’un CV ONU optimisé, d’une lettre solide et d’un profil P11 maîtrisé ?",
   q17: "Maîtrisez-vous Inspira, UN Careers ou les plateformes spécifiques agences ONU ?",
-  q18: "Ciblez-vous stratégiquement les postes adaptés à votre profil ?",
+  q18: "Savez-vous utiliser une matrice de ciblage de poste ?",
   q19: "Comprenez-vous les exigences des postes que vous ciblez ?",
   q20: "Maîtrisez-vous les techniques de personnalisation des candidatures ONU ?",
-  q21: "Savez-vous lire les critères éliminatoires dans les offres ONU ?",
+  q21: "Savez-vous lire et répondre aux questions éliminatoires pour éviter les pièges subtils ?",
   q22: "Maîtrisez-vous les compétences et valeurs clés ONU ?",
-  q23: "Avez-vous suivi des formations ou certifications additionnelles pertinentes ?",
+  q23: "Avez-vous suivi des formations ou certifications additionnelles pertinentes au regard des profils ONU que vous visez actuellement ?",
   q24: "Comprenez-vous les Evaluation Criteria ONU ?",
   q25: "Êtes-vous outillé pour répondre efficacement aux screening questions ?",
   q26: "Maîtrisez-vous les interviews comportementales, STAR/CARL/PARLA, compétences ONU et outils visio ?"
@@ -212,13 +212,13 @@ function detectRisks(a, pillars) {
     risks.push({ level: "medium", title: "Outils candidature faibles", message: "Vos outils candidature ONU nécessitent une amélioration importante." });
   }
   if (["Non", ""].includes(a.q14)) {
-    risks.push({ level: "medium", title: "Exposition internationale limitée", message: "Votre exposition internationale reste actuellement limitée." });
+    risks.push({ level: "medium", title: "Exposition internationale limitée", message: "Votre expérience internationale reste actuellement limitée." });
   }
   if (pillars.preparation_entretien < 60) {
     risks.push({ level: "high", title: "Préparation entretien insuffisante", message: "Votre préparation entretien constitue actuellement une faiblesse critique." });
   }
   if (responseScore(a.q21) < 5 || responseScore(a.q24) < 5) {
-    risks.push({ level: "medium", title: "Lecture des critères éliminatoires fragile", message: "Vous devez mieux lire les critères obligatoires avant de postuler." });
+    risks.push({ level: "medium", title: "Mauvaise lecture des questions éliminatoires et pièges subtils", message: "Vous devez renforcer votre capacité à lire et répondre aux questions éliminatoires afin d’éviter les pièges subtils dans les candidatures ONU." });
   }
   return risks;
 }
@@ -228,7 +228,7 @@ function detectForces(a, pillars) {
   if (["Master", "Doctorat"].includes(a.q1)) forces.push("Bon niveau académique");
   if (["5–7 ans", "8 ans et plus"].includes(a.q11)) forces.push("Expérience professionnelle pertinente");
   if (["Français + Anglais", "Plusieurs langues ONU"].includes(a.q3)) forces.push("Atout linguistique intéressant");
-  if (a.q14 === "Oui") forces.push("Expérience internationale ou multiculturelle");
+  if (a.q14 === "Oui") forces.push("Expérience internationale");
   if (a.q15 === "Oui") forces.push("Mobilité internationale favorable");
   if (pillars.strategie_onu >= 70) forces.push("Bonne intelligence de positionnement ONU");
   if (pillars.preparation_candidature >= 70) forces.push("Outils candidature déjà solides");
@@ -285,19 +285,19 @@ function careerProjection(a, pillars, global) {
 function productRecommendations(a, pillars, risks) {
   const recs = [];
   if (pillars.comprehension_onu < 60) {
-    recs.push({ key: "fondations", title: "PACK FONDATIONS ONU", reason: "Renforcer votre compréhension du système ONU, des grades, familles d’emplois et critères." });
+    recs.push({ key: "fondations", title: "PROGRAMME ONU FONDATIONS", reason: "Renforcer votre compréhension du système ONU, des grades, familles d’emplois et critères." });
   }
   if (pillars.preparation_candidature < 60) {
-    recs.push({ key: "application", title: "PACK APPLICATION MASTERY", reason: "Optimiser CV ONU, P11/PHP, Inspira, lettres et screening questions." });
+    recs.push({ key: "application", title: "PROGRAMME MAÎTRISE DES OUTILS TECHNIQUES DE CANDIDATURE", reason: "Optimiser CV ONU, P11/PHP, Inspira, lettres et screening questions." });
   }
   if (pillars.strategie_onu < 60) {
-    recs.push({ key: "strategie", title: "PACK POSITIONNEMENT STRATÉGIQUE", reason: "Cibler les bons postes, éviter les candidatures dispersées et construire une stratégie réaliste." });
+    recs.push({ key: "strategie", title: "PROGRAMME – POSITIONNEMENT STRATÉGIQUE", reason: "Utiliser une matrice de ciblage de poste, éviter les candidatures dispersées et construire une stratégie réaliste." });
   }
   if (pillars.preparation_entretien < 60) {
-    recs.push({ key: "interview", title: "PACK INTERVIEW SUCCESS", reason: "Préparer CBI, STAR, CARL, PARLA et les réponses basées sur les compétences ONU." });
+    recs.push({ key: "interview", title: "PROGRAMME – INTERVIEW SUCCESS", reason: "Préparer CBI, STAR, CARL, PARLA et les réponses basées sur les compétences ONU." });
   }
   if (!recs.length) {
-    recs.push({ key: "strategie", title: "PACK POSITIONNEMENT STRATÉGIQUE", reason: "Votre profil est intéressant : l’enjeu est maintenant de maximiser votre positionnement." });
+    recs.push({ key: "strategie", title: "PROGRAMME – POSITIONNEMENT STRATÉGIQUE", reason: "Votre profil est intéressant : l’enjeu est maintenant de maximiser votre positionnement." });
   }
   return recs;
 }
@@ -566,7 +566,7 @@ function b64urlDecode(s) {
 async function createAdminToken(env) {
   const payload = {
     role: "admin",
-    exp: Date.now() + 1000 * 60 * 60 * 8
+    exp: Date.now() + 1000 * 60 * 60 * 1
   };
 
   const data = b64url(JSON.stringify(payload));
