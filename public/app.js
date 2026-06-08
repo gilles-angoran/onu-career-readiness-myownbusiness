@@ -14,7 +14,7 @@ const state = {
 const steps = [
   {
     title: "Commençons par votre profil académique",
-    progress: 10,
+    progress: 0,
     message: "Les postes à l'ONU exigent généralement des qualifications universitaires, professionnelles et techniques, ainsi que des compétences linguistiques.",
     questions: [
       { id: "q1", text: "Quel est votre niveau académique le plus élevé ?", options: ["Licence", "Master", "Doctorat", "Autre"] },
@@ -24,7 +24,7 @@ const steps = [
   },
   {
     title: "Votre compréhension du système ONU",
-    progress: 25,
+    progress: 20,
     message: "Pour candidater efficacement, il est essentiel de comprendre le fonctionnement réel du système ONU.",
     questions: [
       { id: "q4", text: "Connaissez-vous les familles et réseaux d’emplois ONU ?", options: ["Oui", "Non", "Partiellement"] },
@@ -45,13 +45,13 @@ const steps = [
       { id: "q11", text: "Combien d’années d’expérience professionnelle pertinente possédez-vous ?", options: ["0–1 an", "2–4 ans", "5–7 ans", "8 ans et plus"] },
       { id: "q12", text: "Disposez-vous de preuves solides de votre expérience (attestations de travail, contrats, certificats de service, lettres de recommandation, etc.) ?", options: ["Oui", "Non", "Partiellement"] },
       { id: "q13", text: "Avez-vous déjà travaillé avec des organisations internationales (ONG, missions diplomatiques, institutions financières ou toute autre organisation internationale) ?", options: ["Oui", "Non", "Partiellement"] },
-      { id: "q14", text: "Avez-vous une expérience internationale ?", options: ["Oui", "Non", "Partiellement"] },
+
       { id: "q15", text: "Êtes-vous prêt à être mobile à l’international ?", options: ["Oui", "Non", "Peut-être"] }
     ]
   },
   {
     title: "Préparation de vos outils candidature",
-    progress: 55,
+    progress: 60,
     message: "De nombreux candidats qualifiés échouent à cause d’erreurs techniques de candidature.",
     questions: [
       { id: "q16", text: "Disposez-vous actuellement d’un CV ONU optimisé, d’une lettre solide et d’un profil P11 maîtrisé ?", options: ["Oui", "Non", "Partiellement"] },
@@ -60,7 +60,7 @@ const steps = [
   },
   {
     title: "Votre stratégie de candidature ONU",
-    progress: 75,
+    progress: 80,
     message: "Postuler partout est souvent une erreur stratégique majeure.",
     questions: [
       { id: "q18", text: "Savez-vous utiliser une matrice de ciblage de poste ?", options: ["Oui", "Non", "Partiellement"] },
@@ -75,7 +75,7 @@ const steps = [
   },
   {
     title: "Préparation aux entretiens ONU",
-    progress: 90,
+    progress: 100,
     message: "Beaucoup de candidats échouent après avoir été shortlistés.",
     questions: [
       { id: "q26", text: "Maîtrisez-vous les interviews comportementales, STAR/CARL/PARLA, détection des compétences ONU et outils de visioconférence ?", options: ["Oui", "Non", "Partiellement"] }
